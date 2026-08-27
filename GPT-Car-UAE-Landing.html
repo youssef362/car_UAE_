@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT Car — AI Assistant for Car Dealers &amp; Auto Brands in the UAE</title>
+<meta name="description" content="GPT Car is an AI assistant for UAE car dealers and auto brands. It answers customers 24/7 on WhatsApp, your website and social channels — trained on owner communities and your official documentation. Pilot live in 3–5 days.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GPT Car — AI Assistant for Car Dealers & Auto Brands in the UAE">
+<meta property="og:description" content="Answers customers 24/7 on WhatsApp, your website and social channels. Trained on real owner experience and your official data. Pilot in 3–5 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ccircle cx='16' cy='11' r='1.8' fill='%23fff'/%3E%3Crect x='9.5' y='13.5' width='13' height='9' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='13' cy='17.6' r='1.4' fill='%230f766e'/%3E%3Ccircle cx='19' cy='17.6' r='1.4' fill='%230f766e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --teal:#0f9d8e;        /* primary */
+  --teal-deep:#0f766e;   /* darker */
+  --teal-ink:#0b5a54;
+  --blue:#4b63e6;
+  --violet:#7c5cff;
+  --amber:#f5a524;
+  --ink:#0c1b2a;         /* near-black navy */
+  --ink-2:#33475b;       /* body text */
+  --muted:#6b7d8f;
+  --line:#e4ebf0;
+  --bg:#ffffff;
+  --bg-soft:#f4f8f8;
+  --bg-gray:#f6f9fa;
+  --card:#ffffff;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow-sm:0 2px 10px rgba(15,118,110,.06);
+  --shadow:0 14px 40px -18px rgba(12,27,42,.30);
+  --shadow-lg:0 30px 70px -30px rgba(12,27,42,.45);
+  --grad:linear-gradient(120deg,var(--teal-deep),var(--teal) 55%,#12b3a2);
+  --grad-hero:radial-gradient(1200px 600px at 78% -10%,rgba(75,99,230,.14),transparent 60%),radial-gradient(900px 600px at 8% 8%,rgba(15,157,142,.16),transparent 55%);
+  --font-d:'Sora',system-ui,sans-serif;
+  --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink-2);background:var(--bg);
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:var(--font-d);color:var(--ink);line-height:1.14;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.3vw,2.5rem);font-weight:700}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{margin:0;padding:0;list-style:none}
+strong,b{color:var(--ink);font-weight:700}
+.container{width:min(1140px,92vw);margin-inline:auto}
+.text-teal{color:var(--teal-deep)}
+.text-blue{color:var(--blue)}
+.text-amber{color:#c9820a}
+.text-violet{color:var(--violet)}
+
+/* ── Buttons ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font-family:var(--font);font-weight:700;font-size:1rem;line-height:1;cursor:pointer;
+  padding:.95rem 1.6rem;border-radius:999px;border:1.5px solid transparent;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;white-space:nowrap;
+}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 10px 26px -10px rgba(15,118,110,.7)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(15,118,110,.85)}
+.btn-outline{background:#fff;color:var(--teal-deep);border-color:#cfe6e2}
+.btn-outline:hover{border-color:var(--teal);background:var(--bg-soft);transform:translateY(-2px)}
+.btn-wa{background:#25d366;color:#0a2e17;box-shadow:0 10px 26px -12px rgba(37,211,102,.7)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(37,211,102,.85)}
+.btn-sm{padding:.62rem 1.15rem;font-size:.92rem}
+
+/* ── Topbar ── */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:1.4rem;height:68px}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-d);font-weight:800;font-size:1.25rem;color:var(--ink);letter-spacing:-.02em}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 6px 16px -8px rgba(15,118,110,.8)}
+.brand-mark svg{width:22px;height:22px}
+.menu{display:flex;gap:1.55rem;margin-left:auto;font-weight:600;font-size:.96rem}
+.menu a{color:var(--ink-2);transition:color .15s}
+.menu a:hover{color:var(--teal-deep)}
+.header-cta{margin-left:.4rem}
+
+/* ── Hero ── */
+.hero{position:relative;padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,4rem);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:var(--grad-hero);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+.hero-copy h1{margin-bottom:1.1rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-deep);background:#e5f6f3;border:1px solid #cbeae4;padding:.4rem .85rem;border-radius:999px;margin-bottom:1.15rem}
+.hero-lead{font-size:1.16rem;color:var(--ink-2);max-width:34rem;margin-bottom:1.3rem}
+.src-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1.5rem}
+.src-chips li{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);color:var(--ink-2);font-weight:600;font-size:.86rem;padding:.4rem .8rem;border-radius:999px;box-shadow:var(--shadow-sm)}
+.src-chips .src-label{background:none;border:none;box-shadow:none;color:var(--muted);font-weight:600;padding-left:0}
+.src-chips svg{color:var(--teal-deep)}
+.src-chips.on-teal li{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff}
+.src-chips.on-teal svg{color:#fff}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.1rem}
+.hero-trust{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-weight:600;font-size:.95rem}
+.hero-trust svg{color:var(--teal);flex:none}
+
+/* ── Chat widget (hero) ── */
+.hero-shot{display:flex;justify-content:center}
+.chat-widget{width:min(400px,100%);background:#fff;border-radius:26px;box-shadow:var(--shadow-lg);border:1px solid var(--line);overflow:hidden}
+.chat-head{background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.1rem}
+.chat-head-pill{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+.chat-head-pill::before{content:"";width:9px;height:9px;border-radius:50%;background:#7dffca;box-shadow:0 0 0 4px rgba(125,255,202,.25)}
+.chat-head-logo{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.chat-body{position:relative;min-height:290px;padding:1.1rem 1.1rem .3rem;background:linear-gradient(#f8fbfb,#fff)}
+.chat-thread{display:none;flex-direction:column;gap:.55rem;animation:fadeThread .5s ease}
+.chat-thread.active{display:flex}
+@keyframes fadeThread{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bubble{max-width:85%;padding:.7rem .95rem;border-radius:16px;font-size:.95rem;line-height:1.5}
+.bubble.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
+.bubble.bot{align-self:flex-start;background:#e9f5f3;color:var(--ink);border:1px solid #d4ece8;border-bottom-left-radius:5px}
+.chat-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.15rem}
+.action-btn{border:1.5px solid var(--teal);background:var(--teal-deep);color:#fff;font-weight:700;font-size:.8rem;padding:.5rem .8rem;border-radius:999px;cursor:pointer}
+.action-btn.ghost{background:#fff;color:var(--teal-deep)}
+.chat-footer{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.chat-footer span{flex:1}
+.chat-footer button{width:36px;height:36px;border-radius:50%;border:none;background:var(--grad);display:grid;place-items:center;cursor:pointer}
+
+/* ── Logos strip ── */
+.logos{padding:1.8rem 0;border-block:1px solid var(--line);background:var(--bg-gray)}
+.logos-cap{text-align:center;color:var(--muted);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.1rem}
+.logos-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.1rem 2.2rem}
+.brand-logo{font-family:var(--font-d);font-weight:700;font-size:1.15rem;letter-spacing:.02em;color:#8296a5;opacity:.85;transition:color .2s,opacity .2s}
+.brand-logo:hover{color:var(--teal-deep);opacity:1}
+
+/* ── Sections ── */
+.section{padding:clamp(3rem,6vw,5rem) 0}
+.section-gray{background:var(--bg-gray)}
+.section-head{text-align:center;max-width:44rem;margin:0 auto clamp(2rem,4vw,3rem)}
+.section-head h2{margin-bottom:.7rem}
+.section-head p{color:var(--muted);font-size:1.08rem}
+.center-cta{text-align:center;margin-top:2.4rem}
+.cta-sub-note{color:var(--muted);font-size:.92rem;margin-top:.8rem}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ── Demo ── */
+.demo-card{display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem;background:var(--ink);border-radius:var(--radius);padding:clamp(1.6rem,3vw,2.6rem);color:#dfeaf0;box-shadow:var(--shadow)}
+.demo-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(15,157,142,.22);color:#7dffca;font-weight:700;font-size:.82rem;padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#7dffca;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.demo-title{color:#fff;margin-bottom:.7rem}
+.demo-text{color:#b9c9d6;margin-bottom:1.3rem;max-width:32rem}
+.demo-text strong{color:#fff}
+.demo-note{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-sm);padding:1.3rem}
+.demo-note-title{color:#fff;font-weight:700;margin-bottom:.4rem}
+.demo-note-text{color:#a9bccb;font-size:.92rem;margin-bottom:1.1rem}
+.demo-note-text strong{color:#fff}
+
+/* ── Pain / Gain ── */
+.pain-gain{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;align-items:stretch;margin-bottom:2.4rem}
+.pg-side{border-radius:var(--radius);padding:1.7rem}
+.pg-pain{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.pg-gain{background:var(--grad);color:#fff}
+.pg-tag{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;margin-bottom:.9rem}
+.pg-tag-pain{background:#fdecec;color:#c0392b}
+.pg-tag-gain{background:rgba(255,255,255,.2);color:#fff}
+.pg-num{display:block;font-family:var(--font-d);font-weight:800;font-size:2.1rem;color:var(--ink);margin-bottom:.5rem}
+.pg-text{font-size:.98rem}
+.pg-gain .pg-text{color:#eafffb}
+.pg-gain strong{color:#fff}
+.pg-kicker{margin-top:1rem;font-weight:700;color:#fff}
+.pg-arrow{display:grid;place-items:center;width:52px;background:var(--ink);border-radius:50%;align-self:center}
+.pg-arrow svg{width:26px;height:26px}
+
+/* proof */
+.tg-proof{display:grid;grid-template-columns:1fr 1.2fr;gap:1.6rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow-sm);margin-bottom:2.2rem}
+.tg-proof-shot{margin:0;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line)}
+.wa-search{background:#075e54;color:#fff;padding:.7rem 1rem;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:.5rem}
+.wa-search input{flex:1;background:rgba(255,255,255,.15);border:none;border-radius:8px;color:#fff;padding:.35rem .6rem;font-size:.85rem}
+.wa-result{padding:.85rem 1rem;background:#e5ddd5;font-size:.86rem;color:#3b4a3f}
+.wa-count{background:#dcf8c6;border-radius:8px;padding:.7rem .9rem;margin-bottom:.55rem;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.wa-count b{color:#075e54}
+.wa-mini{background:#fff;border-radius:8px;padding:.55rem .8rem;margin-bottom:.45rem;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:.82rem}
+.tg-proof-stat{font-size:1.3rem;font-weight:800;color:var(--ink);font-family:var(--font-d);margin-bottom:.6rem}
+.tg-proof-stat strong{color:var(--teal-deep)}
+.tg-proof-desc{color:var(--ink-2)}
+
+/* dialog */
+.dialog-bg{background:var(--ink);border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.2rem);margin-bottom:2.4rem}
+.dialog-caption{text-align:center;color:#9fb3c4;font-weight:700;margin-bottom:1.3rem}
+.traffic-dialog{max-width:640px;margin-inline:auto;display:flex;flex-direction:column;gap:1rem}
+.dialog-msg{display:flex;gap:.7rem;align-items:flex-start}
+.d-avatar{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:800;color:#fff}
+.d-avatar.violet{background:var(--violet)}
+.d-avatar.teal-av{background:var(--teal)}
+.d-bubble{background:#fff;border-radius:14px;padding:.8rem 1rem;flex:1}
+.d-bubble strong{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.25rem}
+.d-bubble p{font-size:.94rem;margin:.2rem 0;color:var(--ink)}
+.d-ico{margin-right:.3rem}
+.bot-row{position:relative}
+.dialog-check{background:var(--grad);color:#fff;border-radius:12px;padding:.7rem .9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-width:110px;flex:none}
+.check-card-icon svg{width:22px;height:22px}
+.check-label{font-size:.72rem;opacity:.85}
+.dialog-check strong{color:#fff;font-size:1.05rem}
+
+/* traffic cards */
+.traffic-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.t-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.t-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.t-card-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:1.1rem;color:#fff}
+.t-card-icon.vin{background:linear-gradient(135deg,var(--blue),#6f83f0)}
+.t-card-icon.vin span{font-family:var(--font-d);font-weight:800;font-size:.95rem}
+.t-card-icon.forum{background:linear-gradient(135deg,var(--teal-deep),var(--teal))}
+.t-card-icon.service{background:linear-gradient(135deg,var(--violet),#9d86ff)}
+.t-card h3{margin-bottom:.5rem}
+.t-card p{font-size:.96rem;color:var(--ink-2)}
+
+/* ── Real examples ── */
+.ex-control{display:flex;gap:1rem;align-items:flex-start;background:#eef7f5;border:1px solid #d3ebe6;border-radius:var(--radius);padding:1.2rem 1.4rem;margin-bottom:1.8rem}
+.ex-control-ico{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
+.ex-control p{font-size:.98rem;color:var(--ink-2)}
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.ex-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:1.3rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.5rem}
+.ex-card[hidden]{display:none}
+.ex-q{font-weight:700;color:var(--ink);font-size:1rem}
+.ex-a{font-size:.92rem;color:var(--ink-2)}
+.ex-quote{margin:0;border-left:3px solid var(--teal);background:var(--bg-soft);padding:.55rem .8rem;font-style:italic;font-size:.86rem;color:#4a5c6b;border-radius:0 8px 8px 0}
+.ex-tag{align-self:flex-start;margin-top:auto;font-weight:700;font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px;background:#eef2f4;color:var(--muted)}
+.ex-tag-info{background:#eaf0ff;color:#3d54cc}
+.ex-tag-do{background:#e6f7f3;color:var(--teal-deep)}
+.ex-more-wrap{text-align:center;margin-top:1.8rem}
+.ex-foot{text-align:center;margin-top:2rem;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.ex-note{color:var(--muted);font-size:.92rem;max-width:34rem}
+
+/* ── Manager ── */
+.manager-block{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.manager-tagline{font-size:1.2rem;font-weight:700;color:var(--ink);margin:.8rem 0 1.4rem}
+.manager-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:1.6rem}
+.col-head{font-weight:800;color:var(--ink);font-family:var(--font-d);font-size:1.02rem;margin-bottom:.6rem}
+.manager-col ul li{position:relative;padding-left:1.4rem;margin-bottom:.55rem;font-size:.94rem;color:var(--ink-2)}
+.manager-col ul li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.manager-art{border-radius:var(--radius);overflow:hidden;background:var(--grad-hero);border:1px solid var(--line);min-height:300px;display:grid;place-items:center;padding:1.5rem}
+.manager-visual{width:100%;max-width:340px}
+
+/* ── Scenarios ── */
+.scn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.2rem}
+.scn-col{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow-sm)}
+.scn-title{margin-bottom:.9rem}
+.scn-chips{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1rem}
+.scn-chip{text-align:left;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.88rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .15s}
+.scn-chip:hover{border-color:var(--teal)}
+.scn-chip.is-active{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)}
+.scn-chat{background:var(--bg-gray);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.7rem;min-height:150px}
+.scn-msg{display:flex;gap:.55rem;align-items:flex-start}
+.scn-msg .d-avatar{width:30px;height:30px;border-radius:9px;font-size:.85rem}
+.scn-msg strong{display:block;font-size:.74rem;color:var(--muted)}
+.scn-msg p{font-size:.9rem;color:var(--ink);margin-top:.1rem}
+.scn-more{margin-top:.9rem;text-align:center;font-size:.85rem;color:var(--teal-deep);font-weight:700}
+
+/* KB */
+.scn-kb{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow-sm)}
+.scn-kb-title{display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+.scn-kb-ico{width:38px;height:38px;border-radius:11px;background:#e5f6f3;display:grid;place-items:center}
+.scn-kb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.kb-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:1.1rem}
+.kb-badge{display:inline-block;font-weight:700;font-size:.72rem;padding:.25rem .6rem;border-radius:999px;margin-bottom:.6rem}
+.badge-green{background:#e0f5ec;color:#137a52}
+.badge-blue{background:#e7ecff;color:#3d54cc}
+.badge-amber{background:#fdf0d9;color:#b57708}
+.kb-name{font-weight:700;color:var(--ink);font-size:.94rem;margin-bottom:.2rem}
+.kb-desc{font-size:.84rem;color:var(--muted)}
+
+/* ── Analytics ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-bottom:1.8rem}
+.kpi-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow-sm)}
+.kpi-accent{background:var(--grad);color:#fff;border:none}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
+.kpi-label{font-size:.82rem;font-weight:700;color:var(--muted)}
+.kpi-accent .kpi-label{color:#d3fff6}
+.kpi-tag{font-size:.7rem;background:var(--bg-soft);color:var(--muted);padding:.2rem .5rem;border-radius:999px;font-weight:700}
+.kpi-accent .kpi-tag{background:rgba(255,255,255,.2);color:#fff}
+.kpi-value{font-family:var(--font-d);font-weight:800;font-size:2.1rem;color:var(--ink);line-height:1}
+.kpi-accent .kpi-value{color:#fff}
+.kpi-value.text-teal{color:var(--teal-deep)}
+.kpi-suffix{font-size:1.1rem;color:var(--muted);font-weight:600}
+.kpi-delta{font-size:.82rem;font-weight:700;margin-top:.5rem}
+.kpi-delta.up{color:#1a9c6b}
+.kpi-accent .kpi-delta.up{color:#c6fff0}
+.kpi-stars{color:var(--amber);font-size:1rem;margin-top:.4rem}
+.kpi-stars .star-empty{color:#d7dfe4}
+.kpi-note{font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.kpi-accent .kpi-note{color:#d3fff6}
+.funnel-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;box-shadow:var(--shadow-sm)}
+.funnel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;flex-wrap:wrap;gap:.5rem}
+.funnel-period{font-size:.82rem;color:var(--muted);background:var(--bg-soft);padding:.3rem .7rem;border-radius:999px;font-weight:700}
+.funnel-row{display:grid;grid-template-columns:1fr 90px;gap:1rem;align-items:center;margin-bottom:1.1rem}
+.funnel-info{display:flex;flex-direction:column;gap:.15rem;margin-bottom:.4rem}
+.funnel-step{font-weight:600;font-size:.92rem;color:var(--ink)}
+.funnel-num{font-weight:800;font-size:.86rem}
+.funnel-bar{grid-column:1/-1;height:12px;background:var(--bg-soft);border-radius:999px;overflow:hidden}
+.funnel-fill{display:block;height:100%;width:0;border-radius:999px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.f-blue{background:var(--blue)}.f-teal{background:var(--teal)}.f-amber{background:var(--amber)}.f-violet{background:var(--violet)}
+.funnel-conv{grid-row:span 2;font-family:var(--font-d);font-weight:800;font-size:1.2rem;color:var(--ink);text-align:right}
+.funnel-foot{margin-top:.8rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.92rem}
+
+/* ── How it works ── */
+.how-diagram{display:grid;grid-template-columns:1fr auto 1fr;gap:1.6rem;align-items:center}
+.how-col-title{font-weight:800;font-family:var(--font-d);color:var(--muted);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;text-align:center}
+.how-node{display:flex;align-items:center;gap:.8rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.8rem;box-shadow:var(--shadow-sm)}
+.how-right .how-node{flex-direction:row}
+.how-node-name{font-weight:600;font-size:.92rem;color:var(--ink)}
+.how-node-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff}
+.how-node-ico.blue{background:var(--blue)}
+.how-node-ico.teal{background:var(--teal-deep)}
+.how-left .how-node{justify-content:space-between}
+.how-core{background:var(--grad);border-radius:20px;padding:1.6rem 1.3rem;text-align:center;color:#fff;box-shadow:var(--shadow)}
+.how-core-ico{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.16);margin:0 auto .7rem}
+.how-core-name{font-family:var(--font-d);font-weight:800;font-size:1.3rem}
+.how-core-sub{font-size:.82rem;opacity:.85;letter-spacing:.05em}
+
+/* ── Pricing ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;max-width:820px;margin-inline:auto}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.price-featured{border:2px solid var(--teal);box-shadow:var(--shadow)}
+.price-card-header{background:var(--grad);color:#fff;text-align:center;font-weight:700;font-size:.86rem;padding:.6rem;letter-spacing:.03em}
+.price-card-body{padding:1.7rem}
+.plan-name{font-family:var(--font-d);font-weight:800;font-size:1.3rem;color:var(--ink)}
+.plan-desc{color:var(--muted);font-size:.92rem;margin:.4rem 0 1rem}
+.plan-price{font-family:var(--font-d);font-weight:800;font-size:2rem;color:var(--teal-deep);margin-bottom:1.2rem}
+.plan-suffix{font-size:.95rem;color:var(--muted);font-weight:600}
+.plan-features li{position:relative;padding-left:1.7rem;margin-bottom:.7rem;font-size:.94rem;color:var(--ink-2)}
+.plan-features li::before{content:"";position:absolute;left:0;top:.15em;width:18px;height:18px;border-radius:50%;background:#e0f5ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23137a52' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/12px no-repeat}
+.price-note{text-align:center;color:var(--muted);font-size:.86rem;margin-top:1.2rem}
+
+/* ── Pilot ── */
+.section-head-pilot .pilot-badge{display:inline-block;margin-top:.9rem;background:#e5f6f3;color:var(--teal-deep);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:999px;border:1px solid #cbeae4}
+.pilot-offer{display:flex;align-items:center;gap:1rem;background:var(--ink);color:#eafffb;border-radius:var(--radius);padding:1.3rem 1.5rem;margin-bottom:2rem}
+.pilot-offer-ico{width:46px;height:46px;border-radius:12px;background:rgba(15,157,142,.3);color:#7dffca;display:grid;place-items:center;flex:none}
+.pilot-offer b{color:#fff}
+.pilot-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:1rem;align-items:stretch;margin-bottom:1.6rem}
+.pilot-steps article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm);position:relative}
+.step-num{position:absolute;top:-14px;left:1.5rem;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;font-family:var(--font-d);font-weight:800;display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(15,118,110,.8)}
+.step-day{display:inline-block;margin-top:.6rem;font-weight:700;font-size:.78rem;color:var(--teal-deep);background:#e5f6f3;padding:.25rem .6rem;border-radius:999px;margin-bottom:.7rem}
+.pilot-steps h3{margin-bottom:.4rem;font-size:1.05rem}
+.pilot-steps p{font-size:.9rem;color:var(--ink-2)}
+.step-arrow{display:grid;place-items:center;font-size:1.6rem;color:var(--teal);font-weight:700}
+.pilot-effort{text-align:center;color:var(--ink-2);margin-bottom:2rem}
+.pilot-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2rem}
+.pilot-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm)}
+.pilot-box h3{margin-bottom:.9rem}
+.pilot-box ul li{position:relative;padding-left:1.4rem;margin-bottom:.55rem;font-size:.92rem;color:var(--ink-2)}
+.pilot-box ul li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.pilot-goal{background:var(--grad);color:#fff;border:none}
+.goal-label{font-weight:800;font-family:var(--font-d);margin-bottom:.9rem;font-size:1.05rem}
+.goal-list li{color:#eafffb}
+.goal-list li::before{background:#fff!important}
+.pilot-channels{text-align:center;margin-bottom:1rem}
+.channels-title{font-weight:700;color:var(--muted);font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem}
+.channels-list{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.channels-list span{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-weight:600;font-size:.9rem;color:var(--ink-2);box-shadow:var(--shadow-sm)}
+.channels-list svg{color:var(--teal-deep)}
+
+/* ── Exclusivity ── */
+.exclusive-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:stretch}
+.city-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow-sm)}
+.city-panel-title{font-weight:800;font-family:var(--font-d);color:var(--ink);margin-bottom:1.1rem}
+.city-table{width:100%;border-collapse:collapse}
+.city-table td{padding:.7rem .4rem;border-bottom:1px solid var(--line);font-size:.94rem}
+.city-table td strong{color:var(--ink)}
+.tag{display:inline-block;font-weight:700;font-size:.76rem;padding:.25rem .65rem;border-radius:999px}
+.tag.busy{background:#fdecec;color:#c0392b}
+.tag.free{background:#e0f5ec;color:#137a52}
+.tag.check{background:#fdf0d9;color:#b57708}
+.city-note{margin-top:1rem;font-size:.82rem;color:var(--muted)}
+.exclusive-note{background:var(--grad);color:#fff;border-radius:var(--radius);padding:1.8rem;display:flex;flex-direction:column;justify-content:center}
+.exclusive-note h3{color:#fff;margin-bottom:.7rem;font-size:1.3rem}
+.exclusive-note p{color:#eafffb}
+
+/* ── FAQ ── */
+.faq-list{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:.7rem}
+.faq-list details{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);overflow:hidden}
+.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;cursor:pointer;font-weight:700;color:var(--ink);list-style:none;font-size:1rem}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-arrow{width:20px;height:20px;flex:none;fill:none;stroke:var(--teal-deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.faq-list details[open] .faq-arrow{transform:rotate(180deg)}
+.faq-list details>p,.faq-body{padding:0 1.3rem 1.2rem;color:var(--ink-2);font-size:.96rem}
+.faq-body ul{margin:.6rem 0 .6rem 0}
+.faq-body ul li{position:relative;padding-left:1.3rem;margin-bottom:.4rem}
+.faq-body ul li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
+/* ── CTA form ── */
+.cta{padding:clamp(3rem,6vw,5rem) 0;background:var(--grad-hero)}
+.cta-card{background:var(--ink);border-radius:var(--radius);padding:clamp(2rem,4vw,3rem);text-align:center;color:#eafffb;box-shadow:var(--shadow-lg);max-width:640px}
+.cta-card h2{color:#fff;margin-bottom:.6rem}
+.cta-card-sub{color:#b9c9d6;margin-bottom:1.8rem}
+.lead-form{display:flex;flex-direction:column;gap:.8rem;text-align:left}
+.lead-form input{width:100%;padding:.9rem 1.1rem;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-family:var(--font);font-size:1rem}
+.lead-form input::placeholder{color:#8ba3b5}
+.lead-form input:focus{outline:none;border-color:var(--teal);background:rgba(255,255,255,.12)}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form-consent{display:flex;align-items:center;gap:.6rem;font-size:.86rem;color:#9fb3c4}
+.form-consent input{width:auto}
+.form-submit{margin-top:.4rem;background:var(--grad);color:#fff;border:none;width:100%}
+.form-status{text-align:center;font-weight:700;min-height:1.2rem}
+.form-status.ok{color:#7dffca}
+.msg-label{text-align:center;color:#8ba3b5;font-size:.88rem;margin-top:.6rem}
+.messengers{display:flex;justify-content:center;gap:.7rem;margin-top:.3rem}
+.msg-btn{display:inline-flex;align-items:center;gap:.5rem;background:#25d366;color:#0a2e17;font-weight:700;padding:.65rem 1.2rem;border-radius:999px;font-size:.94rem}
+
+/* ── Sticky + footer ── */
+.sticky-cta{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120%);z-index:70;background:var(--grad);color:#fff;font-weight:700;padding:.85rem 1.6rem;border-radius:999px;box-shadow:var(--shadow-lg);opacity:0;transition:transform .35s ease,opacity .35s ease}
+.sticky-cta.show{transform:translateX(-50%) translateY(0);opacity:1}
+.footer{padding:2.5rem 0;border-top:1px solid var(--line);background:var(--bg-gray)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-copy{color:var(--muted);font-size:.9rem}
+.footer-links{display:flex;gap:1.2rem;font-size:.9rem;color:var(--muted)}
+.footer-links a:hover{color:var(--teal-deep)}
+
+/* ── Responsive ── */
+@media(max-width:960px){
+  .hero-grid,.demo-card,.tg-proof,.manager-block,.exclusive-grid{grid-template-columns:1fr}
+  .pain-gain{grid-template-columns:1fr}
+  .pg-arrow{transform:rotate(90deg);margin:.2rem auto;width:44px;height:44px}
+  .traffic-cards,.ex-grid,.scn-grid,.pilot-info-grid{grid-template-columns:1fr 1fr}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .scn-kb-grid{grid-template-columns:1fr 1fr}
+  .how-diagram{grid-template-columns:1fr}
+  .how-core{max-width:220px;margin:1rem auto}
+  .pilot-steps{grid-template-columns:1fr}
+  .step-arrow{transform:rotate(90deg)}
+  .menu{display:none}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .traffic-cards,.ex-grid,.scn-grid,.pilot-info-grid,.kpi-grid,.scn-kb-grid,.pricing-grid,.form-row-2{grid-template-columns:1fr}
+  .header-cta{display:none}
+  .dialog-check{width:100%;flex-direction:row;justify-content:center;gap:.5rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="GPT Car">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="11" r="1.6" fill="#fff"></circle><rect x="8.5" y="13" width="11" height="7.5" rx="3" fill="#fff"></rect><circle cx="11.6" cy="16.6" r="1.2" fill="#0f766e"></circle><circle cx="16.4" cy="16.6" r="1.2" fill="#0f766e"></circle><rect x="13.3" y="7.4" width="1.4" height="2.4" rx="0.7" fill="#fff"></rect></svg>
+        </span>
+        GPT Car
+      </a>
+      <nav class="menu">
+        <a href="#benefits">Capabilities</a>
+        <a href="#cases">Analytics</a>
+        <a href="#price">Pricing</a>
+        <a href="#pilot">Pilot</a>
+        <a href="#exclusive">Exclusivity</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-main btn-sm header-cta" href="#lead">Get GPT Car</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ── Hero ─────────────────────────────────────── -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">AI Sales &amp; Service Assistant · UAE</span>
+          <h1><span class="text-teal">GPT Car</span> — the AI assistant for dealers and auto brands</h1>
+          <p class="hero-lead">Answers your customers 24/7 on WhatsApp, your website and social channels — grounded in real owner experience, not just dry manuals.</p>
+          <ul class="src-chips" aria-label="Bot knowledge sources">
+            <li class="src-label">Sources:</li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"></path></svg>WhatsApp</li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"></path></svg>Owner forums</li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><line x1="8.1" y1="10.8" x2="15.9" y2="6.2"></line><line x1="8.1" y1="13.2" x2="15.9" y2="17.8"></line></svg>Social</li>
+            <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>Official docs</li>
+          </ul>
+          <div class="hero-ctas">
+            <a class="btn btn-main" href="#lead">Get GPT Car</a>
+            <a class="btn btn-outline" href="#how">See how it works</a>
+          </div>
+          <p class="hero-trust">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Pilot live in 3–5 days · first 100 customer chats free
+          </p>
+        </div>
+        <div class="hero-shot">
+          <div class="chat-widget">
+            <div class="chat-head">
+              <span class="chat-head-pill">Support Assistant</span>
+              <span class="chat-head-logo" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="26" height="26" fill="none"><circle cx="14" cy="11" r="1.6" fill="#fff"></circle><rect x="8.5" y="13" width="11" height="7.5" rx="3" fill="#fff"></rect><circle cx="11.6" cy="16.6" r="1.2" fill="#0f766e"></circle><circle cx="16.4" cy="16.6" r="1.2" fill="#0f766e"></circle><rect x="13.3" y="7.4" width="1.4" height="2.4" rx="0.7" fill="#fff"></rect></svg>
+              </span>
+            </div>
+            <div class="chat-body" id="heroChat">
+              <div class="chat-thread active">
+                <div class="bubble user">The AC on my Coolray isn't cooling well in summer. What should I check?</div>
+                <div class="bubble bot">Owners in the UAE heat usually clean the cabin filter and top up the refrigerant first. If it's still weak, it's often the condenser clogged with dust. Book a quick AC check with us at 20% off?</div>
+                <div class="chat-actions"><button class="action-btn">Book AC check</button><button class="action-btn ghost">See prices</button></div>
+              </div>
+              <div class="chat-thread">
+                <div class="bubble user">I need a 7-seater SUV under AED 120,000 with warranty.</div>
+                <div class="bubble bot">I found 4 options in stock that fit. Want a side-by-side comparison and a test-drive slot this week?</div>
+                <div class="chat-actions"><button class="action-btn">Show comparison</button><button class="action-btn ghost">Book test drive</button></div>
+              </div>
+              <div class="chat-thread">
+                <div class="bubble user">How long does a full service take on the Tiggo 8?</div>
+                <div class="bubble bot">Usually around 2 hours. We have slots free today at 4:30 PM and 6:00 PM.</div>
+                <div class="chat-actions"><button class="action-btn">Book 6:00 PM</button><button class="action-btn ghost">Pick another time</button></div>
+              </div>
+              <div class="chat-thread">
+                <div class="bubble user">Do you take trade-ins on a 2021 model?</div>
+                <div class="bubble bot">Yes. I can give you a quick indicative valuation in 2 minutes from photos and mileage.</div>
+                <div class="chat-actions"><button class="action-btn">Value my car</button><button class="action-btn ghost">Find a new one</button></div>
+              </div>
+              <div class="chat-thread">
+                <div class="bubble user">My battery keeps dying in the heat. Is that normal here?</div>
+                <div class="bubble bot">Very common in the Gulf — batteries last ~2–3 years vs 4–5 in cooler climates. We can test yours free and fit a heat-rated replacement same day.</div>
+                <div class="chat-actions"><button class="action-btn">Book battery test</button><button class="action-btn ghost">Which battery?</button></div>
+              </div>
+              <div class="chat-thread">
+                <div class="bubble user">What's the real fuel consumption on the X50 in city traffic?</div>
+                <div class="bubble bot">Owners report 7–7.5 L/100km with relaxed driving in Dubai traffic. Want me to estimate your monthly running cost?</div>
+                <div class="chat-actions"><button class="action-btn">Estimate cost</button><button class="action-btn ghost">Book test drive</button></div>
+              </div>
+            </div>
+            <div class="chat-footer">
+              <span>Ask anything about your car…</span>
+              <button type="button" aria-label="Send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="8 7 17 7 17 16"></polyline></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Logos ─────────────────────────────────────── -->
+    <section class="logos">
+      <div class="container">
+        <p class="logos-cap">Built for the brands sold across the UAE</p>
+        <div class="logos-strip">
+          <span class="brand-logo">TOYOTA</span>
+          <span class="brand-logo">NISSAN</span>
+          <span class="brand-logo">LEXUS</span>
+          <span class="brand-logo">HYUNDAI</span>
+          <span class="brand-logo">KIA</span>
+          <span class="brand-logo">MG</span>
+          <span class="brand-logo">GEELY</span>
+          <span class="brand-logo">CHERY</span>
+          <span class="brand-logo">BYD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Live demo ─────────────────────────────────── -->
+    <section class="section demo-section" id="demo">
+      <div class="container">
+        <div class="demo-card reveal">
+          <div class="demo-main">
+            <span class="demo-badge"><span class="live-dot" aria-hidden="true"></span> Live demo</span>
+            <h2 class="demo-title">Try the bot right now</h2>
+            <p class="demo-text">Our demo assistant answers common questions on a real model — ask it anything on <strong>WhatsApp</strong> and see exactly how it handles a customer.</p>
+            <div class="demo-ctas">
+              <a class="btn btn-wa" href="https://wa.me/971500000000?text=Hi%2C%20I%27d%20like%20to%20try%20the%20GPT%20Car%20demo" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"></path></svg>
+                Open the demo on WhatsApp
+              </a>
+            </div>
+          </div>
+          <aside class="demo-note">
+            <p class="demo-note-title">This is a demo on a lightweight model</p>
+            <p class="demo-note-text">The demo runs on an economy AI model. On a more capable model, answers are sharper and deeper — <strong>we'll size the right setup for your brand.</strong></p>
+            <a class="btn btn-main demo-note-btn" href="#lead">Get a quote for my brand</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Traffic / benefits ────────────────────────── -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <h2>A new channel for <span class="text-teal">traffic</span> and <span class="text-blue">sales</span></h2>
+        </div>
+
+        <div class="pain-gain reveal">
+          <div class="pg-side pg-pain">
+            <span class="pg-tag pg-tag-pain">Today</span>
+            <span class="pg-num">90 minutes</span>
+            <p class="pg-text">an owner spends searching forums and WhatsApp groups <strong>before ever reaching a dealer</strong> — and usually stays with whoever answered first. Not you.</p>
+          </div>
+          <div class="pg-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+          </div>
+          <div class="pg-side pg-gain">
+            <span class="pg-tag pg-tag-gain">With GPT Car</span>
+            <p class="pg-text"><strong>All that experience already lives inside your bot.</strong> It answers first and to the point — like a seasoned owner, but on behalf of the dealer.</p>
+            <ul class="src-chips on-teal" aria-label="Bot knowledge sources">
+              <li><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"></path></svg>WhatsApp</li>
+              <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"></path></svg>Forums</li>
+              <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><line x1="8.1" y1="10.8" x2="15.9" y2="6.2"></line><line x1="8.1" y1="13.2" x2="15.9" y2="17.8"></line></svg>Social</li>
+              <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>Official docs</li>
+            </ul>
+            <p class="pg-kicker">The customer gets their answer from you — and stays with you.</p>
+          </div>
+        </div>
+
+        <div class="tg-proof reveal">
+          <figure class="tg-proof-shot">
+            <div class="wa-search">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input value="air conditioning" readonly>
+            </div>
+            <div class="wa-result">
+              <div class="wa-count"><b>1,569 messages</b> — for "air conditioning" alone</div>
+              <div class="wa-mini">"…cabin filter was black, changed it and cooling came back"</div>
+              <div class="wa-mini">"…topped up gas at the dealer, 20 mins, big difference"</div>
+              <div class="wa-mini">"…condenser was full of dust from Sharjah roads"</div>
+            </div>
+          </figure>
+          <div class="tg-proof-text">
+            <p class="tg-proof-stat"><strong>1,569 messages</strong> — just for the word "AC"</p>
+            <p class="tg-proof-desc">In a single UAE owners' group. This is the real-world experience customers leave your dealership to find. Normally it's invisible to you — <strong>GPT Car collects it and answers on your behalf.</strong></p>
+          </div>
+        </div>
+
+        <div class="dialog-bg reveal">
+          <p class="dialog-caption">Every conversation is a sales opportunity</p>
+          <div class="traffic-dialog">
+            <div class="dialog-msg client">
+              <div class="d-avatar violet">C</div>
+              <div class="d-bubble"><strong>Customer</strong><p>Knocking noise from the suspension after the dusty season?</p></div>
+            </div>
+            <div class="dialog-msg bot-row">
+              <div class="d-avatar teal-av" aria-hidden="true"><svg viewBox="0 0 28 28" width="20" height="20" fill="none"><circle cx="14" cy="9" r="1.4" fill="#fff"></circle><rect x="8" y="11" width="12" height="9" rx="3.5" fill="#fff"></rect><circle cx="11.4" cy="15" r="1.3" fill="#4b63e6"></circle><circle cx="16.6" cy="15" r="1.3" fill="#4b63e6"></circle></svg></div>
+              <div class="d-bubble">
+                <strong>GPT Car</strong>
+                <p><span class="d-ico">🏆</span> <b>Official:</b> check the stabilizer bushings</p>
+                <p><span class="d-ico">👥</span> <b>Owners:</b> inspect the ball joints too</p>
+                <p><span class="d-ico">🚗</span> <b>Us:</b> full diagnostic at 25% off</p>
+              </div>
+              <div class="dialog-check">
+                <span class="check-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></span>
+                <span class="check-label">Ticket:</span>
+                <strong>AED 240</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="traffic-cards">
+          <article class="t-card reveal">
+            <div class="t-card-icon vin"><span>VIN</span></div>
+            <h3>Knows your products in detail</h3>
+            <p>The assistant knows your official information, models, part numbers and even individual VINs.</p>
+          </article>
+          <article class="t-card reveal">
+            <div class="t-card-icon forum"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"></path></svg></div>
+            <h3>A base of real-world fixes</h3>
+            <p>Brings in the practical experience of popular forums and recommendations from actual owners.</p>
+          </article>
+          <article class="t-card reveal">
+            <div class="t-card-icon service"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+            <h3>Smart service upsell</h3>
+            <p>Explains issues and fixes, then offers dealer services with personalised bonuses and discounts.</p>
+          </article>
+        </div>
+
+        <div class="center-cta"><a class="btn btn-main" href="#lead">Get GPT Car</a></div>
+      </div>
+    </section>
+
+    <!-- ── Real examples ─────────────────────────────── -->
+    <section class="section section-gray" id="examples">
+      <div class="container">
+        <div class="section-head">
+          <h2>Real answers from the bot</h2>
+          <p>Genuine owner questions — answered from real-world experience. Nothing invented: you'd get the same replies in the live demo.</p>
+        </div>
+
+        <div class="ex-control reveal">
+          <span class="ex-control-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+          <p><b>You stay in control of the bot.</b> You set the tone and exactly what it may share — you can exclude any advice that could void a warranty, or flag it directly in the reply: "this fix voids your warranty".</p>
+        </div>
+
+        <div class="ex-grid" id="exGrid">
+          <article class="ex-card"><p class="ex-q">What's the real fuel consumption on the X50?</p><p class="ex-a">With relaxed driving, owners consistently see <b>7–7.5 L/100km</b> in city traffic.</p><blockquote class="ex-quote">"averaging 7 to 7.5, and I drive very calmly"</blockquote><span class="ex-tag">from owner groups</span></article>
+          <article class="ex-card"><p class="ex-q">The AC isn't cooling well in summer — what helps?</p><p class="ex-a">Owners clean the cabin filter and re-gas first; if it persists it's usually a dust-clogged condenser.</p><blockquote class="ex-quote">"cabin filter was completely black, cleaned it and cooling was back"</blockquote><span class="ex-tag">from owner groups</span></article>
+          <article class="ex-card"><p class="ex-q">Battery keeps dying in the heat — is that normal here?</p><p class="ex-a">In the Gulf, batteries typically last 2–3 years. Owners fit heat-rated batteries and check the alternator.</p><blockquote class="ex-quote">"3rd battery in 4 years, this heat just kills them"</blockquote><span class="ex-tag">from owner groups</span></article>
+          <article class="ex-card"><p class="ex-q">Stock brakes feel weak — what do people do?</p><p class="ex-a">Owners swap the factory pads for better ones — noticeably stronger braking.</p><blockquote class="ex-quote">"stock pads are rubbish… much better bite after changing"</blockquote><span class="ex-tag">from owner groups</span></article>
+          <article class="ex-card"><p class="ex-q">Which tyres handle the UAE heat best?</p><p class="ex-a">Owners recommend proper summer-rated tyres and checking the build date — heat ages them fast.</p><blockquote class="ex-quote">"don't buy old stock tyres, they crack quick in this sun"</blockquote><span class="ex-tag">from owner groups</span></article>
+          <article class="ex-card"><p class="ex-q">X50 vs Omoda S5 — what about the CVT?</p><p class="ex-a">No CVT complaints on the X50; owners warn about early issues on the S5.</p><blockquote class="ex-quote">"CVT gave up around 65k km on mine"</blockquote><span class="ex-tag ex-tag-info">owner comparison</span></article>
+          <article class="ex-card" hidden><p class="ex-q">Dashboard cracking from the sun — how to prevent it?</p><p class="ex-a">Owners use a windshield sunshade and dashboard cover; parking in shade helps a lot.</p><blockquote class="ex-quote">"sunshade every time, dash still perfect after 3 years"</blockquote><span class="ex-tag">from owner groups</span></article>
+          <article class="ex-card" hidden><p class="ex-q">What's missing on the base trim?</p><p class="ex-a">No 360° camera, wireless charging or auto-park — worth knowing before you buy.</p><blockquote class="ex-quote">"base has no 360, no wireless charging… go one trim up"</blockquote><span class="ex-tag ex-tag-info">buying advice</span></article>
+          <article class="ex-card" hidden><p class="ex-q">Best colour that hides dust?</p><p class="ex-a">Owners say silver and grey hide the constant dust far better than black.</p><blockquote class="ex-quote">"black looks dirty an hour after washing here"</blockquote><span class="ex-tag">from owner groups</span></article>
+          <article class="ex-card" hidden><p class="ex-q">Key fob battery is dead — what do I do?</p><p class="ex-a">It's a CR2032, a 2-minute swap; there's a mechanical key inside if you're stuck.</p><blockquote class="ex-quote">"changed it in two minutes, easy"</blockquote><span class="ex-tag">from owner groups</span></article>
+          <article class="ex-card" hidden><p class="ex-q">How long is a full service and are there slots?</p><p class="ex-a">Usually around 2 hours; I'll show the nearest free slots and book you in.</p><span class="ex-tag ex-tag-do">→ service booking</span></article>
+          <article class="ex-card" hidden><p class="ex-q">Find me an SUV under AED 120k with warranty</p><p class="ex-a">I'll shortlist options to budget, show a comparison and book a test drive.</p><span class="ex-tag ex-tag-do">→ shortlist + test drive</span></article>
+          <article class="ex-card" hidden><p class="ex-q">Do you take my car as a trade-in?</p><p class="ex-a">I'll give an indicative valuation in a couple of minutes from photos and mileage.</p><span class="ex-tag ex-tag-do">→ trade-in valuation</span></article>
+          <article class="ex-card" hidden><p class="ex-q">What's the monthly payment on finance?</p><p class="ex-a">I'll calculate a monthly figure to your budget and down-payment.</p><span class="ex-tag ex-tag-do">→ finance estimate</span></article>
+        </div>
+
+        <div class="ex-more-wrap">
+          <button id="exMore" class="btn btn-outline" type="button" data-state="more">Show 7 more</button>
+        </div>
+
+        <div class="ex-foot">
+          <a class="btn btn-wa" href="https://wa.me/971500000000?text=Hi%2C%20I%27d%20like%20to%20try%20the%20GPT%20Car%20demo" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"></path></svg>
+            Ask the bot yourself
+          </a>
+          <p class="ex-note">For your brand, the bot gathers the same living experience from your own groups and forums.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Manager ───────────────────────────────────── -->
+    <section class="section">
+      <div class="container manager-block">
+        <div class="manager-text">
+          <h2>A personal assistant for every customer</h2>
+          <p class="manager-tagline">Works <span class="text-teal">24/7</span> and resolves <span class="text-teal">80%</span> of enquiries</p>
+          <div class="manager-cols">
+            <div class="manager-col">
+              <p class="col-head">Frees your team, sells around the clock</p>
+              <ul>
+                <li>Answers customers 24/7, even overnight and on weekends</li>
+                <li>Gently suggests services and offers, helps with booking</li>
+                <li>Agents focus on the complex, high-value cases</li>
+              </ul>
+            </div>
+            <div class="manager-col">
+              <p class="col-head">Raises loyalty and your digital image</p>
+              <ul>
+                <li>Personalised answers using model, VIN and mileage</li>
+                <li>Uses genuine part numbers and real owner experience</li>
+                <li>Delivers a premium-service feel on every chat</li>
+              </ul>
+            </div>
+          </div>
+          <a class="btn btn-main" href="#lead">Get GPT Car</a>
+        </div>
+        <div class="manager-art">
+          <svg class="manager-visual" viewBox="0 0 340 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="40" y="30" width="260" height="60" rx="14" fill="#fff" stroke="#e4ebf0"/>
+            <circle cx="70" cy="60" r="16" fill="#7c5cff"/><text x="70" y="65" font-size="14" fill="#fff" text-anchor="middle" font-family="Manrope" font-weight="700">C</text>
+            <rect x="98" y="48" width="150" height="9" rx="4.5" fill="#e4ebf0"/><rect x="98" y="66" width="100" height="9" rx="4.5" fill="#eef2f4"/>
+            <rect x="40" y="120" width="260" height="80" rx="14" fill="#0f766e"/>
+            <circle cx="70" cy="150" r="16" fill="#0f9d8e"/><rect x="62" y="145" width="16" height="11" rx="4" fill="#fff"/><circle cx="66.5" cy="150" r="1.6" fill="#0f766e"/><circle cx="73.5" cy="150" r="1.6" fill="#0f766e"/>
+            <rect x="98" y="136" width="170" height="9" rx="4.5" fill="rgba(255,255,255,.35)"/><rect x="98" y="154" width="140" height="9" rx="4.5" fill="rgba(255,255,255,.22)"/><rect x="98" y="172" width="90" height="9" rx="4.5" fill="rgba(255,255,255,.22)"/>
+            <rect x="98" y="220" width="90" height="34" rx="17" fill="#0f9d8e"/><text x="143" y="242" font-size="12" fill="#fff" text-anchor="middle" font-family="Manrope" font-weight="700">Book now</text>
+            <rect x="196" y="220" width="90" height="34" rx="17" fill="#fff" stroke="#cfe6e2"/><text x="241" y="242" font-size="12" fill="#0f766e" text-anchor="middle" font-family="Manrope" font-weight="700">See prices</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Scenarios ─────────────────────────────────── -->
+    <section class="section section-gray" id="scenarios">
+      <div class="container">
+        <div class="section-head">
+          <h2>Scenarios</h2>
+          <p>Pick from ready-made playbooks or bring your own</p>
+        </div>
+
+        <div class="scn-grid">
+          <article class="scn-col reveal" data-col="0">
+            <h3 class="scn-title">Service &amp; warranty</h3>
+            <div class="scn-chips">
+              <button class="scn-chip is-active" data-msg="0">Diagnose a car problem</button>
+              <button class="scn-chip" data-msg="1">Book a service or warranty visit</button>
+              <button class="scn-chip" data-msg="2">Recommendations with part numbers</button>
+              <button class="scn-chip" data-msg="3">Parts availability and lead time</button>
+            </div>
+            <div class="scn-chat">
+              <div class="scn-msg client"><div class="d-avatar violet">C</div><div><strong>Customer</strong><p data-client>Can I book a service through this chat?</p></div></div>
+              <div class="scn-msg bot"><div class="d-avatar teal-av" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" fill="none"><circle cx="14" cy="9" r="1.4" fill="#fff"></circle><rect x="8" y="11" width="12" height="9" rx="3.5" fill="#fff"></rect><circle cx="11.4" cy="15" r="1.3" fill="#4b63e6"></circle><circle cx="16.6" cy="15" r="1.3" fill="#4b63e6"></circle></svg></div><div><strong>GPT Car</strong><p data-bot>Of course — just tell me a date that suits you and I'll book your service so you skip the queue.</p></div></div>
+            </div>
+            <p class="scn-more">+ 8 more scenarios</p>
+          </article>
+
+          <article class="scn-col reveal" data-col="1">
+            <h3 class="scn-title">Buying a car</h3>
+            <div class="scn-chips">
+              <button class="scn-chip is-active" data-msg="0">Models and trims</button>
+              <button class="scn-chip" data-msg="1">Stock, prices, test drives</button>
+              <button class="scn-chip" data-msg="2">Trade-in</button>
+              <button class="scn-chip" data-msg="3">Finance and insurance</button>
+            </div>
+            <div class="scn-chat">
+              <div class="scn-msg client"><div class="d-avatar violet">C</div><div><strong>Customer</strong><p data-client>When can I book a test drive for the Land Cruiser?</p></div></div>
+              <div class="scn-msg bot"><div class="d-avatar teal-av" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" fill="none"><circle cx="14" cy="9" r="1.4" fill="#fff"></circle><rect x="8" y="11" width="12" height="9" rx="3.5" fill="#fff"></rect><circle cx="11.4" cy="15" r="1.3" fill="#4b63e6"></circle><circle cx="16.6" cy="15" r="1.3" fill="#4b63e6"></circle></svg></div><div><strong>GPT Car</strong><p data-bot>We have open slots in the next few days. Tell me your preferred time and I'll reserve it and have the car ready.</p></div></div>
+            </div>
+            <p class="scn-more">+ 14 more scenarios</p>
+          </article>
+
+          <article class="scn-col reveal" data-col="2">
+            <h3 class="scn-title">Showroom</h3>
+            <div class="scn-chips">
+              <button class="scn-chip is-active" data-msg="0">Contacts and opening hours</button>
+              <button class="scn-chip" data-msg="1">Offers and promotions</button>
+              <button class="scn-chip" data-msg="2">Collect feedback</button>
+              <button class="scn-chip" data-msg="3">About the company and services</button>
+            </div>
+            <div class="scn-chat">
+              <div class="scn-msg client"><div class="d-avatar violet">C</div><div><strong>Customer</strong><p data-client>What offers do you have this month?</p></div></div>
+              <div class="scn-msg bot"><div class="d-avatar teal-av" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" fill="none"><circle cx="14" cy="9" r="1.4" fill="#fff"></circle><rect x="8" y="11" width="12" height="9" rx="3.5" fill="#fff"></rect><circle cx="11.4" cy="15" r="1.3" fill="#4b63e6"></circle><circle cx="16.6" cy="15" r="1.3" fill="#4b63e6"></circle></svg></div><div><strong>GPT Car</strong><p data-bot>Right now there's 15% off service and a 2-year service warranty. I'll send the details here — just drop your number to book.</p></div></div>
+            </div>
+            <p class="scn-more">+ 12 more scenarios</p>
+          </article>
+        </div>
+
+        <div class="scn-kb reveal">
+          <h3 class="scn-kb-title"><span class="scn-kb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>Knowledge base</h3>
+          <div class="scn-kb-grid">
+            <div class="kb-card"><span class="kb-badge badge-green">already in the bot</span><p class="kb-name">Official documentation</p><p class="kb-desc">In any language, incl. Arabic</p></div>
+            <div class="kb-card"><span class="kb-badge badge-green">already in the bot</span><p class="kb-name">Owner groups &amp; forums</p><p class="kb-desc">Up-to-date real experience</p></div>
+            <div class="kb-card"><span class="kb-badge badge-blue">fast integration</span><p class="kb-name">Dealer IT systems</p><p class="kb-desc">CRM, databases, Excel</p></div>
+            <div class="kb-card"><span class="kb-badge badge-amber">added in an hour</span><p class="kb-name">Finance programmes</p><p class="kb-desc">Loan and insurance products</p></div>
+          </div>
+        </div>
+
+        <div class="center-cta"><a class="btn btn-main" href="#lead">Get GPT Car</a></div>
+      </div>
+    </section>
+
+    <!-- ── Analytics ─────────────────────────────────── -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <h2>Complete <span class="text-teal">analytics</span> and insight</h2>
+          <p>See how many enquiries you used to lose — and how many the bot turns into bookings and sales</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card reveal"><div class="kpi-top"><span class="kpi-label">Customer enquiries</span><span class="kpi-tag">This month</span></div><p class="kpi-value"><span class="count" data-to="5001" data-fmt="int">0</span></p><p class="kpi-delta up">↑ +12% vs last month</p><p class="kpi-note">many used to leave for forums — now they come to you</p></div>
+          <div class="kpi-card reveal"><div class="kpi-top"><span class="kpi-label">Resolved without an agent</span><span class="kpi-tag">This month</span></div><p class="kpi-value"><span class="count" data-to="4728" data-fmt="int">0</span></p><p class="kpi-delta up">↑ +8% this week</p><p class="kpi-note">94% automatically — nights and weekends too, nothing missed</p></div>
+          <div class="kpi-card kpi-accent reveal"><div class="kpi-top"><span class="kpi-label">Conversion to sales</span><span class="kpi-tag">Annual</span></div><p class="kpi-value"><span class="count" data-to="43.1" data-fmt="pct">0</span></p><p class="kpi-delta up">↑ +5% this quarter</p><p class="kpi-note">enquiry → service booking or deal</p></div>
+          <div class="kpi-card reveal"><div class="kpi-top"><span class="kpi-label">Bot rating (NPS)</span><span class="kpi-tag">Average</span></div><p class="kpi-value"><span class="count" data-to="8.2" data-fmt="dec">0</span><span class="kpi-suffix">/10</span></p><p class="kpi-stars">★★★★<span class="star-empty">★</span></p><p class="kpi-note">From 674 reviews, 85% happy with speed</p></div>
+        </div>
+
+        <div class="funnel-card reveal">
+          <div class="funnel-head"><h3>Customer journey — from question to booking</h3><span class="funnel-period">Last 30 days</span></div>
+          <div class="funnel-list">
+            <div class="funnel-row"><div class="funnel-info"><span class="funnel-step">Arrived from forums, social and the website</span><span class="funnel-num text-blue">5,001 enquiries</span></div><div class="funnel-bar"><span class="funnel-fill f-blue" data-w="100"></span></div><span class="funnel-conv">100%</span></div>
+            <div class="funnel-row"><div class="funnel-info"><span class="funnel-step">Answered by the bot — no agent</span><span class="funnel-num text-teal">4,461 chats</span></div><div class="funnel-bar"><span class="funnel-fill f-teal" data-w="89.2"></span></div><span class="funnel-conv">89.2%</span></div>
+            <div class="funnel-row"><div class="funnel-info"><span class="funnel-step">Passed to an agent — hot leads</span><span class="funnel-num text-amber">2,498 leads</span></div><div class="funnel-bar"><span class="funnel-fill f-amber" data-w="56"></span></div><span class="funnel-conv">56.0%</span></div>
+            <div class="funnel-row"><div class="funnel-info"><span class="funnel-step">Service booking or sale</span><span class="funnel-num text-violet">1,077 conversions</span></div><div class="funnel-bar"><span class="funnel-fill f-violet" data-w="43.1"></span></div><span class="funnel-conv">43.1%</span></div>
+          </div>
+          <p class="funnel-foot">Nights and weekends — <strong>0 missed enquiries</strong>. The bot always answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How it works ──────────────────────────────── -->
+    <section class="section section-gray" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it <span class="text-teal">works</span></h2>
+          <p>GPT Car runs on the latest AI technology</p>
+        </div>
+        <div class="how-diagram reveal">
+          <div class="how-col how-left">
+            <p class="how-col-title">Knowledge base</p>
+            <div class="how-node"><div><p class="how-node-name">Official documentation</p></div><span class="how-node-ico blue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span></div>
+            <div class="how-node"><div><p class="how-node-name">Forums and groups</p></div><span class="how-node-ico blue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="14" y2="18"></line><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg></span></div>
+            <div class="how-node"><div><p class="how-node-name">Website &amp; dealer IT systems</p></div><span class="how-node-ico blue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span></div>
+          </div>
+          <div class="how-center">
+            <div class="how-core">
+              <span class="how-core-ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44" fill="none"><circle cx="24" cy="16" r="2.4" fill="#fff"></circle><rect x="14" y="20" width="20" height="14" rx="5" fill="#fff"></rect><circle cx="20" cy="27" r="2.2" fill="#0f766e"></circle><circle cx="28" cy="27" r="2.2" fill="#0f766e"></circle><rect x="22.8" y="11" width="2.4" height="4" rx="1.2" fill="#fff"></rect></svg></span>
+              <p class="how-core-name">GPT Car</p>
+              <p class="how-core-sub">LLM · RAG · NLP</p>
+            </div>
+          </div>
+          <div class="how-col how-right">
+            <p class="how-col-title">Communication channels</p>
+            <div class="how-node"><span class="how-node-ico teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"></path></svg></span><div><p class="how-node-name">WhatsApp Business</p></div></div>
+            <div class="how-node"><span class="how-node-ico teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><line x1="3" y1="10" x2="14" y2="10"></line></svg></span><div><p class="how-node-name">Website widget</p></div></div>
+            <div class="how-node"><span class="how-node-ico teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></span><div><p class="how-node-name">Social &amp; messengers</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Pricing ───────────────────────────────────── -->
+    <section class="section" id="price">
+      <div class="container">
+        <div class="section-head"><h2>Pricing</h2><p>Simple to start, scalable when you're ready</p></div>
+        <div class="pricing-grid">
+          <article class="price-card price-featured reveal">
+            <div class="price-card-header">Recommended to start</div>
+            <div class="price-card-body">
+              <p class="plan-name">Lite</p>
+              <p class="plan-desc">A simple but effective bot — feel the value fast.</p>
+              <p class="plan-price">AED 1,900<span class="plan-suffix">/setup</span></p>
+              <ul class="plan-features">
+                <li>Knowledge base from owner groups, forums and your documents</li>
+                <li>Tuned to your tone of voice and policies</li>
+                <li>1 channel (e.g. WhatsApp or the website widget)</li>
+                <li>Core analytics: users, enquiries, clicks</li>
+              </ul>
+            </div>
+          </article>
+          <article class="price-card reveal">
+            <div class="price-card-body">
+              <p class="plan-name">Maximum impact</p>
+              <p class="plan-desc">Advanced conversion scenarios with integrations</p>
+              <p class="plan-price">Custom</p>
+              <ul class="plan-features">
+                <li>Everything in Lite</li>
+                <li>Unlimited channels with channel-specific scenarios</li>
+                <li>Integration with your DB / CRM / ERP / DMS</li>
+                <li>Automated service, trade-in and test-drive booking</li>
+                <li>Handles comments on social channels</li>
+                <li>Advanced analytics: tags, conversions, insights</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="center-cta">
+          <a class="btn btn-main" href="#lead">Get GPT Car</a>
+          <p class="cta-sub-note">Pilot launches in 3 working days · pricing indicative, confirmed per dealership</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Pilot ─────────────────────────────────────── -->
+    <section class="section section-gray" id="pilot">
+      <div class="container">
+        <div class="section-head section-head-pilot">
+          <h2>Launch a pilot in <span class="text-teal">3–5 days</span></h2>
+          <p>Just share your information and get a working bot</p>
+          <div class="pilot-badge">No integrations or complex setup required</div>
+        </div>
+
+        <div class="pilot-offer reveal">
+          <span class="pilot-offer-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg></span>
+          <p><b>First 100 customer chats are free.</b> We tailor the pilot terms to your dealership.</p>
+        </div>
+
+        <div class="pilot-steps">
+          <article><span class="step-num">1</span><span class="step-day">Day 1</span><h3>Share your knowledge base</h3><p>Upload files (PDF, Word, Excel) and links to your materials</p></article>
+          <div class="step-arrow" aria-hidden="true">→</div>
+          <article><span class="step-num">2</span><span class="step-day">Day 2–3</span><h3>Describe the behaviour</h3><p>Tell us your preferred tone and the key rules to follow</p></article>
+          <div class="step-arrow" aria-hidden="true">→</div>
+          <article><span class="step-num">3</span><span class="step-day">Day 3–5</span><h3>Get your bot</h3><p>Test it and go live with a ready assistant</p></article>
+        </div>
+
+        <p class="pilot-effort"><b>From you — 1–2 hours on materials.</b> Gathering owner experience, configuration and connecting channels are on us.</p>
+
+        <div class="pilot-info-grid">
+          <div class="pilot-box reveal"><h3>Bot knowledge base</h3><ul><li>Any documents (PDF, Word, Excel, txt)</li><li>Official manuals and catalogues</li><li>Your company policies and terms</li><li>Marketing and finance materials</li><li>Owner experience from social and forums</li></ul></div>
+          <div class="pilot-box reveal"><h3>Pilot GPT Car</h3><ul><li>Answers to common customer questions</li><li>Advice on models, trims and prices</li><li>Finance options, purchase routes, trade-in</li><li>Service advice and warranty handling</li><li>Basic payment calculations</li></ul></div>
+          <div class="pilot-box pilot-goal reveal"><p class="goal-label">What you get</p><ul class="goal-list"><li>A working bot on your data and owner experience</li><li>Your first real enquiries and bookings</li><li>Clear metrics at the end of the pilot</li></ul></div>
+        </div>
+
+        <div class="pilot-channels">
+          <p class="channels-title">Channels you can connect</p>
+          <div class="channels-list">
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"></path></svg>WhatsApp</span>
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>Instagram</span>
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"></path></svg>Facebook</span>
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><line x1="3" y1="8" x2="21" y2="8"></line><line x1="8" y1="21" x2="16" y2="21"></line></svg>Web chat</span>
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"></path></svg>Live agent handoff</span>
+            <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><line x1="8.1" y1="10.8" x2="15.9" y2="6.2"></line><line x1="8.1" y1="13.2" x2="15.9" y2="17.8"></line></svg>Social</span>
+          </div>
+        </div>
+
+        <div class="center-cta">
+          <a class="btn btn-main" href="#lead">Start a pilot</a>
+          <p class="cta-sub-note">First 100 chats free · terms tailored to your dealership</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Exclusivity ───────────────────────────────── -->
+    <section class="section" id="exclusive">
+      <div class="container">
+        <div class="section-head">
+          <h2>Exclusivity for your <span class="text-teal">brand</span></h2>
+          <p>Secure exclusive rights to GPT Car in your emirate and protect your territory from competitors</p>
+        </div>
+        <div class="exclusive-grid">
+          <div class="city-panel reveal">
+            <p class="city-panel-title">Emirates available for exclusivity</p>
+            <table class="city-table"><tbody>
+              <tr><td><strong>Dubai</strong></td><td><span class="tag busy">Reserved</span></td><td><strong>Ras Al Khaimah</strong></td><td><span class="tag free">Available</span></td></tr>
+              <tr><td><strong>Abu Dhabi</strong></td><td><span class="tag busy">Reserved</span></td><td><strong>Fujairah</strong></td><td><span class="tag free">Available</span></td></tr>
+              <tr><td><strong>Sharjah</strong></td><td><span class="tag free">Available</span></td><td><strong>Umm Al Quwain</strong></td><td><span class="tag free">Available</span></td></tr>
+              <tr><td><strong>Ajman</strong></td><td><span class="tag free">Available</span></td><td><strong>Al Ain</strong></td><td><span class="tag check">We'll check</span></td></tr>
+            </tbody></table>
+            <p class="city-note">Status updated 27 Aug 2026. Secure the rights to your emirate before someone else does.</p>
+          </div>
+          <div class="exclusive-note reveal">
+            <h3>First mover takes the lead</h3>
+            <p>Exclusive rights go to just one dealer per brand in each emirate. Enquire now to lock in your technology advantage.</p>
+          </div>
+        </div>
+        <div class="center-cta">
+          <a class="btn btn-main" href="#lead">Lock in exclusivity</a>
+          <p class="cta-sub-note">Consultation and an availability check for your emirate — free</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ───────────────────────────────────────── -->
+    <section class="section section-gray" id="faq">
+      <div class="container">
+        <div class="section-head"><h2>Frequently asked questions</h2></div>
+        <div class="faq-list">
+          <details><summary><span>Can the bot hand a conversation to a human agent?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>Yes. Any scenario can end by passing the conversation to your chat or CRM.</p></details>
+          <details><summary><span>Does it integrate with our CRM and business systems?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>Yes. We connect the bot to your CRM, databases and internal systems via API — leads, bookings and chat history land where you already work. The scope and depth of integrations are shaped around your infrastructure.</p></details>
+          <details><summary><span>What about customer data security?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>Data travels over secure channels and is used only to run your bot. Access is role-restricted, and we agree on what is stored and how it's processed to match your requirements and local regulations.</p></details>
+          <details><summary><span>Who is responsible for the accuracy of the bot's answers?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>The bot answers strictly within your knowledge base and defined rules. Complex or sensitive questions go to an agent, and you can narrow, review and adjust its scope — you fully control the tone and the boundaries.</p></details>
+          <details open><summary><span>How do we bring an audience to the bot?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><div class="faq-body"><p>Driving traffic to the bot is on the dealer's side. You can:</p><ul><li>Promote the bot on social and on your website</li><li>Run an email or SMS campaign to customers</li><li>Coach your agents to recommend the bot</li></ul><p>Customers quickly realise the bot is the most convenient channel. We can also help promote it in the relevant WhatsApp and social groups the bot already learns from.</p></div></details>
+          <details><summary><span>Why would owners actually use this bot?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>It answers faster than an agent, accounts for the model, VIN and context, and moves straight to a useful next step.</p></details>
+          <details><summary><span>Can we run the bot across several brands?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>Yes. You can run a single multi-brand bot or separate bots per line.</p></details>
+          <details><summary><span>How long does launch take?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>A Lite pilot launches in 3–5 days. The full version depends on the integrations involved.</p></details>
+          <details><summary><span>Which channels are supported?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>WhatsApp, Instagram, Facebook, a website widget, social channels and other agent chat platforms.</p></details>
+          <details><summary><span>Can it use our own documents?</span><svg class="faq-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5"></path></svg></summary><p>Yes. The bot learns from your PDF, Word, Excel, internal policies and catalogues — in English and Arabic.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA / Form ────────────────────────────────── -->
+    <section class="cta" id="lead">
+      <div class="container cta-card">
+        <h2>Ready to get GPT Car?</h2>
+        <p class="cta-card-sub">Tell us about your dealership and we'll propose the best fit</p>
+        <form class="lead-form" id="leadForm" novalidate>
+          <input type="text" name="name" placeholder="Full name" required>
+          <div class="form-row-2">
+            <input type="tel" name="phone" placeholder="Phone (+971…)" required>
+            <input type="email" name="email" placeholder="Email" required>
+          </div>
+          <input type="text" name="company" placeholder="Dealership / brand" required>
+          <label class="form-consent"><input type="checkbox" required> I agree to be contacted about my enquiry</label>
+          <button class="btn form-submit" type="submit">Request a demo</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="msg-label">or message us directly</p>
+          <div class="messengers">
+            <a class="msg-btn" href="https://wa.me/971500000000?text=Hi%2C%20I%27m%20interested%20in%20GPT%20Car%20for%20my%20dealership" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"></path></svg>
+              WhatsApp
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <a class="sticky-cta" id="stickyCta" href="#lead">Get GPT Car</a>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="GPT Car">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="11" r="1.6" fill="#fff"></circle><rect x="8.5" y="13" width="11" height="7.5" rx="3" fill="#fff"></rect><circle cx="11.6" cy="16.6" r="1.2" fill="#0f766e"></circle><circle cx="16.4" cy="16.6" r="1.2" fill="#0f766e"></circle><rect x="13.3" y="7.4" width="1.4" height="2.4" rx="0.7" fill="#fff"></rect></svg></span>
+        GPT Car
+      </a>
+      <div class="footer-links"><a href="#benefits">Capabilities</a><a href="#price">Pricing</a><a href="#pilot">Pilot</a><a href="#faq">FAQ</a></div>
+      <p class="footer-copy">© GPT Car, 2026 · United Arab Emirates</p>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    // Reveal on scroll
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          e.target.querySelectorAll('.funnel-fill').forEach(function(f){f.style.width=f.dataset.w+'%';});
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.15});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+    // Count-up KPIs
+    function fmt(v,type){
+      if(type==='pct')return v.toFixed(1)+'%';
+      if(type==='dec')return v.toFixed(1);
+      return Math.round(v).toLocaleString('en-US');
+    }
+    var counters=document.querySelectorAll('.count');
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var el=e.target,to=parseFloat(el.dataset.to),type=el.dataset.fmt,start=null,dur=1400;
+        function step(ts){
+          if(!start)start=ts;
+          var p=Math.min((ts-start)/dur,1),eased=1-Math.pow(1-p,3);
+          el.textContent=fmt(to*eased,type);
+          if(p<1)requestAnimationFrame(step);else el.textContent=fmt(to,type);
+        }
+        requestAnimationFrame(step);cio.unobserve(el);
+      });
+    },{threshold:.5});
+    counters.forEach(function(c){cio.observe(c);});
+
+    // Hero chat rotation
+    var threads=document.querySelectorAll('#heroChat .chat-thread'),ci=0;
+    if(threads.length){
+      setInterval(function(){
+        threads[ci].classList.remove('active');
+        ci=(ci+1)%threads.length;
+        threads[ci].classList.add('active');
+      },3800);
+    }
+
+    // Scenario chips
+    var scnData={
+      "0":[
+        {c:"There's a rattle in the suspension after the dusty season.",b:"Likely the stabilizer bushings — a very common one here. Book a quick diagnostic and we'll confirm it in 20 minutes."},
+        {c:"Can I book a service through this chat?",b:"Of course — just tell me a date that suits you and I'll book your service so you skip the queue."},
+        {c:"Which brake pads should I get for my SUV?",b:"For your model I'd recommend part no. BR-4471 — owners rate them well in the heat. Shall I check stock and book a fit?"},
+        {c:"Do you have the cabin filter in stock?",b:"Yes, part no. CF-2088 is in stock. I can reserve it and add it to your next service."}
+      ],
+      "1":[
+        {c:"Tell me about the trims on the new model.",b:"There are three trims. The mid trim adds a 360° camera and wireless charging — the sweet spot for most buyers. Want a full comparison?"},
+        {c:"When can I book a test drive for the Land Cruiser?",b:"We have open slots in the next few days. Tell me your preferred time and I'll reserve it and have the car ready."},
+        {c:"Do you take trade-ins?",b:"Yes. Send me photos and mileage and I'll give an indicative valuation in a couple of minutes."},
+        {c:"What would the monthly finance be?",b:"Tell me your budget and down-payment and I'll calculate a monthly figure and the available finance options."}
+      ],
+      "2":[
+        {c:"What are your opening hours?",b:"We're open Sat–Thu 9 AM–9 PM and Fri 2 PM–9 PM. Want the location pin on WhatsApp?"},
+        {c:"What offers do you have this month?",b:"Right now there's 15% off service and a 2-year service warranty. I'll send the details here — just drop your number to book."},
+        {c:"I'd like to leave feedback about my last visit.",b:"Thank you — I'd love to hear it. On a scale of 1–10, how was your service, and what could we improve?"},
+        {c:"What services do you offer?",b:"Sales, service, genuine parts, trade-in, finance and insurance — all bookable right here. What do you need today?"}
+      ]
+    };
+    document.querySelectorAll('.scn-col').forEach(function(col){
+      var idx=col.dataset.col,chips=col.querySelectorAll('.scn-chip'),
+          cEl=col.querySelector('[data-client]'),bEl=col.querySelector('[data-bot]');
+      chips.forEach(function(chip){
+        chip.addEventListener('click',function(){
+          chips.forEach(function(x){x.classList.remove('is-active');});
+          chip.classList.add('is-active');
+          var m=scnData[idx][+chip.dataset.msg];
+          if(m){cEl.textContent=m.c;bEl.textContent=m.b;}
+        });
+      });
+    });
+
+    // Examples show more
+    var exMore=document.getElementById('exMore');
+    if(exMore){
+      exMore.addEventListener('click',function(){
+        var hidden=document.querySelectorAll('#exGrid .ex-card[hidden]');
+        if(exMore.dataset.state==='more'){
+          document.querySelectorAll('#exGrid .ex-card').forEach(function(c){c.hidden=false;});
+          exMore.textContent='Show less';exMore.dataset.state='less';
+        }else{
+          var cards=document.querySelectorAll('#exGrid .ex-card');
+          cards.forEach(function(c,i){if(i>=6)c.hidden=true;});
+          exMore.textContent='Show 7 more';exMore.dataset.state='more';
+          document.getElementById('examples').scrollIntoView({behavior:'smooth'});
+        }
+      });
+    }
+
+    // Form
+    var form=document.getElementById('leadForm'),status=document.getElementById('formStatus');
+    if(form){
+      form.addEventListener('submit',function(ev){
+        ev.preventDefault();
+        var required=form.querySelectorAll('[required]'),ok=true;
+        required.forEach(function(f){
+          if((f.type==='checkbox'&&!f.checked)||(f.type!=='checkbox'&&!f.value.trim())){ok=false;f.style.borderColor='#e57373';}
+          else{f.style.borderColor='';}
+        });
+        if(!ok){status.textContent='Please complete all fields.';status.className='form-status';return;}
+        status.textContent='Thanks! We\u2019ll be in touch shortly to set up your demo.';status.className='form-status ok';
+        form.querySelectorAll('input').forEach(function(f){if(f.type==='checkbox')f.checked=false;else f.value='';});
+      });
+    }
+
+    // Sticky CTA
+    var sticky=document.getElementById('stickyCta'),hero=document.querySelector('.hero');
+    window.addEventListener('scroll',function(){
+      var past=window.scrollY>(hero?hero.offsetHeight:600);
+      var atForm=false;var lead=document.getElementById('lead');
+      if(lead){var r=lead.getBoundingClientRect();atForm=r.top<window.innerHeight&&r.bottom>0;}
+      if(past&&!atForm)sticky.classList.add('show');else sticky.classList.remove('show');
+    },{passive:true});
+  })();
+  </script>
+
+</body>
+</html>
